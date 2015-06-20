@@ -1,5 +1,4 @@
 === link:Kernel-APIs-And-Primitives[Kernel APIs and Primitives] ===
-
 Overview of the core Kernel APIs: threads, mutexes, timers, etc.
 
 === link:Things-You-Should-Know[Things You Should Know] ===
