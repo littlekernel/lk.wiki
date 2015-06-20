@@ -65,15 +65,10 @@ mystuff/lib/pid-controller/...
 If you copy `lk/makefile` to `mystuff/makefile` and create lk_inc.mk like so:
 
 [literal]
-# where are we?
 LOCAL_DIR := mystuff
-# the top path that LKINC and LKROOT are relative to
 LKMAKEROOT := ..
-# where to find lk, relative to LKMAKEROOT
 LKROOT := lk
-# where to find overlay(s), relative to LKMAKEROOT
 LKINC := $(LOCAL_DIR)
-# default project and home for build-* output
 DEFAULT_PROJECT ?= toaster-oven
 BUILDROOT ?= $(LOCAL_DIR)
 
