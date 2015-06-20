@@ -9,3 +9,6 @@ Useful hints and tips, things to avoid, other advice.
 
 ==== link:The-Build-System[The Build System] ====
 How the LK build system works.
+
+==== link:Building-Outside-The-LK-Tree[Building Outside the LK Tree] ====
+A way to create projects without needing to modify the LK source at all.
