@@ -1,4 +1,4 @@
-== link:wiki/Kernel-APIs-And-Primitives[Kernel APIs and Primitives] ==
+== link:Kernel-APIs-And-Primitives[Kernel APIs and Primitives] ==
 
 link:wiki/Things-You-Should-Know[Things You Should Know]
 
