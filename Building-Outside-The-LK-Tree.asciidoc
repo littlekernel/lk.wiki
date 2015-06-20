@@ -49,3 +49,9 @@ will live, containing the build results.
 
 You can also specify your `TOOLCHAIN_PREFIX` here to point at your chosen
 cross-compiler for this overlay.
+
+==== Alternate Approach ====
+
+If you'd rather run `make` from the top directory (that contains `lk` and `mystuff),
+you can copy `lk/makefile` and set up `lk_inc.mk` there instead.  Just change the
+value of `LKMAKEROOT` and `BUILDROOT` both to `.` and you're all set.
