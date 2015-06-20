@@ -1,5 +1,3 @@
-== The Build System ==
-
 === Architectures, Platforms, Targets, and Projects ===
 
 The LK build system thinks of the world in four layers. 
