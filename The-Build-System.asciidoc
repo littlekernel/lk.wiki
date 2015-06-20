@@ -76,3 +76,24 @@ You can then cd to mystuff and run `make` to build your project.
 You don't need to modify anything in the main lk tree, so it's
 easy to keep that up to date -- no need to fork it, merge or 
 rebase your changes, etc.
+
+==== Details ====
+
+`LKMAKEROOT` is the relative path from the overlay tree you're building
+in to the directory that's above the `lk` directory and any overlay tree
+directories (you can have multiple of these if you like).  This variable
+is the *only* one that can have `..` path elements in it.  Such elements
+used anywhere else will cause the build system to misbehave.
+
+`LKROOT` is the path relative to `LKMAKEROOT` to LK itself
+
+`LKINC` is the set of paths relative to `LKMAKEROOT` to overlay directories
+
+`DEFAULT_PROJECT` does what it says -- sets the project to build if another
+is not specified when `make` is invoked.
+
+`BUILDROOT` is relative to `LKMAKEROOT` and is the directory where `build-$(PROJECT)`
+will live, containing the build results.
+
+You can also specify your `TOOLCHAIN_PREFIX` here to point at your chosen
+cross-compiler for this overlay.
