@@ -38,8 +38,8 @@ as well as configuring other platform-specific values.
 
 The above configuration information lives in the following files in
 the lk source tree: +
-https://github.com/travisg/lk/blob/master/project/stm32f4-discovery-test.mk[project/stm32f4-discovery-test.mk] +
-https://github.com/travisg/lk/blob/master/target/stm32f4-discovery.mk[target/stm32f4-discovery.mk] +
-https://github.com/travisg/lk/blob/master/platform/stm32f4xx/rules.mk[platform/stm32f4xx/rules.mk] +
-https://github.com/travisg/lk/blob/master/arch/arm/rules.mk[arch/arm/rules.mk] +
++https://github.com/travisg/lk/blob/master/project/stm32f4-discovery-test.mk[project/stm32f4-discovery-test.mk]+ +
++https://github.com/travisg/lk/blob/master/target/stm32f4-discovery.mk[target/stm32f4-discovery.mk]+ +
++https://github.com/travisg/lk/blob/master/platform/stm32f4xx/rules.mk[platform/stm32f4xx/rules.mk]+ +
++https://github.com/travisg/lk/blob/master/arch/arm/rules.mk[arch/arm/rules.mk]+ +
 
