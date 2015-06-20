@@ -52,6 +52,6 @@ cross-compiler for this overlay.
 
 ==== Alternate Approach ====
 
-If you'd rather run `make` from the top directory (that contains `lk` and `mystuff),
+If you'd rather run `make` from the top directory (that contains `lk` and `mystuff`),
 you can copy `lk/makefile` and set up `lk_inc.mk` there instead.  Just change the
 value of `LKMAKEROOT` and `BUILDROOT` both to `.` and you're all set.
