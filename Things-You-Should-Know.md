@@ -1,4 +1,5 @@
-=== Things you can safely do from IRQ handlers and Timer Callbacks ===
+=== Safe Actions From IRQ handlers and Timer Callbacks ===
+
 (Timer callbacks happen from IRQ context)
 
 A number of these functions take a 'reschedule' parameter, which *must*
