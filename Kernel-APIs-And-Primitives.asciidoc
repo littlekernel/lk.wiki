@@ -2,16 +2,16 @@
 See:
 https://github.com/travisg/lk/blob/master/include/kernel/wait.h[include/kernel/wait.h]
 
-These are a building block of the higher level primitives, but can
-be useful on their own.  A wait queue is an entity upon which threads
-may block until another thread or interrupt handler causes them to
-stop blocking.
+Wait Queues are a building block for higher level blocking primitives,
+but can be useful on their own.  A wait queue is an entity upon which
+threads may block until another thread or interrupt handler causes them
+to stop blocking.
 
 [literal]
 void wait_queue_init(wait_queue_t *wait);
 status_t wait_queue_block(wait_queue_t *, lk_time_t timeout);
-int wait_queue_wake_one(wait_queue_t *, bool reschedule, status_t wait_queue_error);
-int wait_queue_wake_all(wait_queue_t *, bool reschedule, status_t wait_queue_error);
+int wait_queue_wake_one(wait_queue_t *, bool reschedule, status_t wq_error);
+int wait_queue_wake_all(wait_queue_t *, bool reschedule, status_t wq_error);
 
 
 === Mutexes ===
@@ -44,6 +44,8 @@ When `sem_post()` ed, a semaphore's 'count' is incremented, and if there
 are one or more threads blocked on it, one thread will unblock and
 return successfully from its `sem_wait()` call.
 
+Like mutexes, semaphores are not usable from interrupt context.
+
 [literal]
 void sem_init(semaphore_t *, unsigned int);
 int sem_post(semaphore_t *, bool resched);
@@ -55,7 +57,12 @@ status_t sem_timedwait(semaphore_t *, lk_time_t);
 See:
 https://github.com/travisg/lk/blob/master/include/kernel/timer.h[include/kernel/timer.h]
 
-Timers are used for one-shot or repeating interrupt-context callbacks in units of milliseconds.
+Timers are used to setup one-shot or repeating callbacks in units of milliseconds.
+
+These callbacks happen from interrupt context, so the available APIs are limited
+to things like signaling an event or unblocking a thread on a wait queue.
+
+It is always safe to reprogram or cancel a timer from its own callback.
 
 [literal]
 handler_return a_timer_callback(struct timer *, lk_time_t now, void *arg);
@@ -76,11 +83,11 @@ interrupts.  They maintain a single piece of state: 'signaled' or
 'unsignaled'.  They come in two flavors: 'Plain' and 'AutoUnSignal'
 (the latter selected by passing `FLAG_AUTOUNSIGNAL` to `event_init()`).
 
-Plain events will wake up any waiting threads when in the 'signaled'
+'Plain' events will wake up any waiting threads when in the 'signaled'
 state and will continue to do so (no further `event_wait()` callers
 will block) until `event_unsignal()` is called.
 
-AutoUnSignal events will wake up a single thread if any threads are
+'AutoUnSignal' events will wake up a single thread if any threads are
 waiting when signaled and they will remain in the 'unsignaled' state.
 If no threads are waiting, they will enter the 'signaled' state until
 the next call to event_wait(), at which point the caller will not block
