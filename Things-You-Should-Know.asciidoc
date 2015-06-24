@@ -26,8 +26,8 @@ or `timer_cancel()`.
 Things are slightly different on Cortex-M platforms.  IRQ handlers there have
 no return value.  They must call `arm_cm_irq_entry()` before doing any work
 and `arm_cm_irq_exit(bool resched)` before returning.  The resched parameter
-to the exit function causes a reschedule on IRQ return, similar to returning
-`INT_RESCHEDULE` on other platforms.
+to the exit function causes a reschedule on IRQ return if true, similar to
+returning `INT_RESCHEDULE` on other platforms.
 
 === Timekeeping: lk_time_t ===
 
