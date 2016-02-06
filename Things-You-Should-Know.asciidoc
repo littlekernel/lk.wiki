@@ -12,13 +12,14 @@ thread context.
 
 The follow actions are IRQ-safe:
 
-- Wake threads on wait queues with `wake_queue_wake_one()` or
-`wake_queue_wake_all()`.
 - Signal an event with `event_signal()`.
 - Reprogram a timer with `timer_set_oneshot()`, `timer_set_periodic()`,
 or `timer_cancel()`.
 - Timer reprogramming is safe even from within that timer’s callback.
 - Use spinlocks (but usually the higher level primitives are what you want).
+- Wake threads on wait queues with `wake_queue_wake_one()` or
+`wake_queue_wake_all()`, provided you hold the thread lock while doing so
+(useful for building new synchronization primitives).
 
 
 === IRQ Handlers on Cortex-M Platforms ===
