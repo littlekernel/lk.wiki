@@ -7,6 +7,8 @@ but can be useful on their own.  A wait queue is an entity upon which
 threads may block until another thread or interrupt handler causes them
 to stop blocking.
 
+NOTE: The main thread spinlock must be held while manipulating a wait queue.
+
 [literal]
 void wait_queue_init(wait_queue_t *wait);
 status_t wait_queue_block(wait_queue_t *, lk_time_t timeout);
