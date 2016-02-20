@@ -1,6 +1,6 @@
 === Wait Queues ===
 See:
-https://github.com/travisg/lk/blob/master/include/kernel/wait.h[include/kernel/wait.h]
+https://github.com/littlekernel/lk/blob/master/include/kernel/wait.h[include/kernel/wait.h]
 
 Wait Queues are a building block for higher level blocking primitives,
 but can be useful on their own.  A wait queue is an entity upon which
@@ -16,7 +16,7 @@ int wait_queue_wake_all(wait_queue_t *, bool reschedule, status_t wq_error);
 
 === Mutexes ===
 See: 
-https://github.com/travisg/lk/blob/master/include/kernel/mutex.h[include/kernel/mutex.h]
+https://github.com/littlekernel/lk/blob/master/include/kernel/mutex.h[include/kernel/mutex.h]
 
 Mutexes are not usable from interrupt context, but can be used to
 implement traditional locking to protect data structures, etc, in
@@ -33,7 +33,7 @@ bool is_mutex_held(mutex_t *m);
 
 === Semaphores ===
 See:
-https://github.com/travisg/lk/blob/master/include/kernel/semaphore.h[include/kernel/semaphore.h]
+https://github.com/littlekernel/lk/blob/master/include/kernel/semaphore.h[include/kernel/semaphore.h]
 
 When `sem_wait()` ed upon, a semaphore's 'count' is decremented.  If it
 became negative, the waiting thread will block.  There are variants of
@@ -55,7 +55,7 @@ status_t sem_timedwait(semaphore_t *, lk_time_t);
 
 === Timers ===
 See:
-https://github.com/travisg/lk/blob/master/include/kernel/timer.h[include/kernel/timer.h]
+https://github.com/littlekernel/lk/blob/master/include/kernel/timer.h[include/kernel/timer.h]
 
 Timers are used to setup one-shot or repeating callbacks in units of milliseconds.
 
@@ -76,7 +76,7 @@ void timer_cancel(timer_t *);
 
 === Events ===
 See:
-https://github.com/travisg/lk/blob/master/include/kernel/event.h[include/kernel/event.h]
+https://github.com/littlekernel/lk/blob/master/include/kernel/event.h[include/kernel/event.h]
 
 Events provide a mechanism to signal threads from other threads or
 interrupts.  They maintain a single piece of state: 'signaled' or
@@ -103,7 +103,7 @@ status_t event_unsignal(event_t *);
 
 === Threads ===
 See:
-https://github.com/travisg/lk/blob/master/include/kernel/thread.h[include/kernel/thread.h]
+https://github.com/littlekernel/lk/blob/master/include/kernel/thread.h[include/kernel/thread.h]
 
 Warning: many of the functions in here are for internal use of the kernel.
 
