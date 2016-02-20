@@ -93,9 +93,11 @@ will block) until `event_unsignal()` is called.
 waiting when signaled and they will remain in the 'unsignaled' state.
 If no threads are waiting, they will enter the 'signaled' state until
 the next call to event_wait(), at which point the caller will not block
-and the state will atomicly reset to 'unsignaled'.
+and the state will atomically reset to 'unsignaled'. The result is
+precisely one thread will fall through before going back to 'unsignaled'.
 
 [literal]
+#define EVENT_FLAG_AUTOUNSIGNAL 1
 void event_init(event_t *, bool initial, uint flags);
 status_t event_wait(event_t *e);
 status_t event_wait_timeout(event_t *, lk_time_t);
@@ -109,10 +111,10 @@ https://github.com/littlekernel/lk/blob/master/include/kernel/thread.h[include/k
 
 Warning: many of the functions in here are for internal use of the kernel.
 
-`DEFAULT_PRIORITY` is appropriate for typical threads.  `LOW_PRIORITY`
-and `HIGH_PRIORITY` are relative to default priority.  Threads that are
-set to real time will not be preempted by other threads of the same or
-lower priority when they are running.  Use with caution. 
+There are 32 priority levels. `DEFAULT_PRIORITY` is appropriate for typical 
+threads.  `LOW_PRIORITY` and `HIGH_PRIORITY` are relative to default priority.
+Threads that are set to real time will not be preempted by other threads of 
+the same or lower priority when they are running.  Use with caution. 
 
 Threads do not begin running until `thread_resume()` is called on them.
 Typically calls to `thread_create()` are followed immediately by
