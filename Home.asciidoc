@@ -12,3 +12,5 @@ How the LK build system works.
 
 ==== link:Building-Outside-The-LK-Tree[Building Outside the LK Tree] ====
 A way to create projects without needing to modify the LK source at all.
+
+==== link:LK-Code-Style ====
