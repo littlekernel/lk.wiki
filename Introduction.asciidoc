@@ -7,3 +7,18 @@ and lightweight.  On embedded ARM platforms the core of LK is typically
 LK is available from https://github.com/littlekernel/lk and is Open Source
 software, provided under the MIT license.
 
+*Who is using LK?*
+
+LK is the https://android.googlesource.com/kernel/lk/[Android bootloader] and is also used 
+in https://source.android.com/security/trusty/[Android Trusted Execution Environment] -
+"Trusty TEE" Operating System.
+
+Newer Android phones have some chance of LK running all the time alongside Linux.
+
+A few ARM SoC manufacturers use LK as their default bootloader such as https://developer.qualcomm.com/hardware/dragonboard-410c/tools[DragonBoard 410c] 
+based on Qualcomm Snapdragon 410 processor.
+
+The Fuchsia Operating System's microkernel, https://fuchsia.googlesource.com/magenta/+/master/README.md[Magenta] 
+is based on LK.
+
+
