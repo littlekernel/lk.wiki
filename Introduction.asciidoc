@@ -18,7 +18,7 @@ Newer Android phones have some chance of LK running all the time alongside Linux
 A few ARM SoC manufacturers use LK as their default bootloader such as https://developer.qualcomm.com/hardware/dragonboard-410c/tools[DragonBoard 410c] 
 based on Qualcomm Snapdragon 410 processor.
 
-The Fuchsia Operating System's microkernel, https://fuchsia.googlesource.com/magenta/+/master/README.md[Magenta] 
+The Fuchsia Operating System's microkernel, https://fuchsia.googlesource.com/zircon/+/master/README.md[Zircon] 
 is based on LK.
 
 
