@@ -41,6 +41,10 @@ never expire.  The value 0 passed as a timeout parameter always means ``return i
 value, if the timeout expires before the requested action can be
 accomplished.
 
+The largest timestamp lk_time_t can hold is 2^32 milliseconds which
+translates to ~50 days. For a timer which does not rollover after 50
+days use lk_bigtime_t. As unsigned type which is in units of microseconds,
+whose largest timestamp is 2^64 microseconds.
 
 === Destroying Primitives ===
 
